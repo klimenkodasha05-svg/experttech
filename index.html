@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЕкспертТех — Енергетична сертифікація будівель</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-dark:  #0d2a4a;
+    --blue:       #1a4f8a;
+    --blue-mid:   #2563a8;
+    --blue-light: #4a90d9;
+    --blue-pale:  #e8f1fb;
+    --yellow:     #f5c842;
+    --yellow-dark:#d4a520;
+    --white:      #ffffff;
+    --gray:       #f4f6f9;
+    --text:       #1a1a2e;
+    --text-muted: #5a6a7e;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Raleway', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(13,42,74,0.96); backdrop-filter: blur(12px);
+  }
+  .logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+  .logo-icon { width: 42px; height: 42px; background: var(--yellow); display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+  .logo-icon svg { width: 26px; height: 26px; color: var(--blue-dark); }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-main { font-size: 1.15rem; font-weight: 700; color: var(--white); letter-spacing: 0.05em; }
+  .logo-sub { font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+  nav ul a:hover { color: var(--yellow); }
+
+  .hero { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.3) saturate(0.7);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(13,42,74,0.95) 0%, rgba(13,42,74,0.7) 55%, rgba(13,42,74,0.25) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 8rem 4rem 4rem; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(245,200,66,0.15); border: 1px solid rgba(245,200,66,0.4);
+    padding: 0.4rem 1rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--yellow); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 400; color: var(--white); line-height: 1.15; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero h1 span { color: var(--yellow); font-style: italic; }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.72);
+    margin-bottom: 2.5rem; max-width: 500px; font-weight: 300;
+    opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--yellow); color: var(--blue-dark);
+    padding: 0.9rem 2rem; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    border-radius: 2px; transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2rem; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.4); border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .stats-bar { background: var(--blue-dark); display: grid; grid-template-columns: repeat(4,1fr); }
+  .stat-item { padding: 2rem 2.5rem; border-right: 1px solid rgba(255,255,255,0.08); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--yellow); line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+  section { padding: 5rem 4rem; }
+  .section-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale); padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 400; color: var(--blue-dark); line-height: 1.2; margin-bottom: 1rem; }
+  .section-title span { color: var(--blue-mid); font-style: italic; }
+  .section-sub { font-size: 0.9rem; color: var(--text-muted); max-width: 520px; line-height: 1.7; margin-bottom: 3rem; }
+
+  .services { background: var(--gray); }
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .service-card { background: var(--white); padding: 2rem; border-radius: 4px; border-top: 3px solid var(--blue-light); transition: transform 0.2s, box-shadow 0.2s; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(13,42,74,0.1); }
+  .service-icon { width: 48px; height: 48px; background: var(--blue-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; color: var(--blue-mid); }
+  .service-icon svg { width: 24px; height: 24px; }
+  .service-card h3 { font-size: 1rem; font-weight: 600; color: var(--blue-dark); margin-bottom: 0.7rem; line-height: 1.3; }
+  .service-card p { font-size: 0.82rem; line-height: 1.7; color: var(--text-muted); }
+
+  .process { background: var(--white); }
+  .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; margin-top: 1rem; }
+  .process-grid::after { content: ''; position: absolute; top: 32px; left: calc(12.5% + 16px); right: calc(12.5% + 16px); height: 2px; background: linear-gradient(to right, var(--blue-light), var(--yellow)); }
+  .process-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+  .step-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--blue-dark); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--yellow); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--blue-light); }
+  .process-step h4 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-dark); margin-bottom: 0.6rem; }
+  .process-step p { font-size: 0.78rem; line-height: 1.6; color: var(--text-muted); }
+
+  .about-strip { background: var(--blue-dark); padding: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-strip h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: var(--white); line-height: 1.3; margin-bottom: 1rem; }
+  .about-strip h2 span { color: var(--yellow); }
+  .about-strip > div > p { font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.65); }
+  .law-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(245,200,66,0.25); padding: 1.8rem; border-radius: 4px; }
+  .law-card-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--yellow); margin-bottom: 0.8rem; }
+  .law-card ul { list-style: none; margin-top: 0.8rem; }
+  .law-card ul li { font-size: 0.8rem; color: rgba(255,255,255,0.65); padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; }
+  .law-card ul li::before { content: '→'; color: var(--yellow); flex-shrink: 0; }
+
+  .contacts { background: var(--gray); display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .contacts-info h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--blue-dark); margin-bottom: 0.5rem; }
+  .contacts-info > p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6; }
+  .contact-row { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+  .contact-ico { width: 40px; height: 40px; background: var(--blue-dark); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--yellow); }
+  .contact-ico svg { width: 18px; height: 18px; }
+  .contact-detail strong { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.15rem; }
+  .contact-detail span { font-size: 0.88rem; color: var(--text); font-weight: 500; }
+
+  .contact-form { background: var(--white); padding: 2.5rem; border-radius: 4px; box-shadow: 0 8px 32px rgba(13,42,74,0.08); }
+  .form-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 1.5rem; }
+  .form-row { margin-bottom: 1rem; }
+  .form-row input, .form-row textarea, .form-row select { width: 100%; padding: 0.85rem 1rem; border: 1.5px solid rgba(13,42,74,0.12); border-radius: 2px; font-family: 'Raleway', sans-serif; font-size: 0.85rem; color: var(--text); background: var(--gray); outline: none; transition: border-color 0.2s; }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--blue-mid); background: var(--white); }
+  .form-row textarea { resize: none; }
+  .btn-submit { width: 100%; padding: 1rem; background: var(--blue-dark); color: var(--white); border: none; font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+  .btn-submit:hover { background: var(--blue); }
+  .btn-submit svg { width: 16px; height: 16px; }
+
+  footer { background: #081a2e; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo-wrap { display: flex; align-items: center; gap: 0.7rem; }
+  .footer-logo-icon { width: 32px; height: 32px; background: var(--yellow); display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+  .footer-logo-icon svg { width: 20px; height: 20px; color: var(--blue-dark); }
+  .footer-name { font-size: 1rem; font-weight: 700; color: var(--white); }
+  footer p { font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero-content { padding: 6rem 1.5rem 3rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    section { padding: 3.5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: repeat(2,1fr); gap: 2rem; }
+    .process-grid::after { display: none; }
+    .about-strip { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+    .contacts { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-main">ЕкспертТех</span>
+      <span class="logo-sub">Енергетична сертифікація</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#services">Послуги</a></li>
+    <li><a href="#process">Процес</a></li>
+    <li><a href="#about">Про нас</a></li>
+    <li><a href="#contacts">Контакти</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Атестовані енергоаудитори України</div>
+    <h1>Енергетична<br>сертифікація<br><span>будівель</span></h1>
+    <p class="hero-desc">Проводимо енергетичну сертифікацію житлових, адміністративних, медичних та комерційних будівель відповідно до вимог Закону України № 2118-VIII.</p>
+    <div class="hero-btns">
+      <a href="#contacts" class="btn-primary">
+        Замовити сертифікацію
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href="#process" class="btn-outline">Як ми працюємо</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Сертифікатів видано</div></div>
+  <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Атестованих аудиторів</div></div>
+  <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Років досвіду</div></div>
+  <div class="stat-item"><div class="stat-num">24</div><div class="stat-label">Регіони України</div></div>
+</div>
+
+<section class="services" id="services">
+  <div class="section-tag">Послуги</div>
+  <h2 class="section-title">Що ми <span>пропонуємо</span></h2>
+  <p class="section-sub">Повний спектр послуг з енергетичної сертифікації будівель відповідно до чинного законодавства України.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+      <h3>Сертифікація будівель в експлуатації</h3>
+      <p>Виїзд бригади на об'єкт, інструментальне вимірювання огороджувальних конструкцій та інженерних систем, визначення класу енергоефективності A–G.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+      <h3>Сертифікація проектних будівель</h3>
+      <p>Розрахунок показників енергоефективності на основі проектної документації без виїзду на об'єкт. Для нового будівництва та реконструкції.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <h3>Консультації щодо енергоефективності</h3>
+      <p>Роз'яснення вимог законодавства, допомога у визначенні необхідності сертифікації, інформування про державні програми підтримки.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-tag">Як ми працюємо</div>
+  <h2 class="section-title">Чотири кроки до <span>сертифіката</span></h2>
+  <p class="section-sub">Прозорий і зрозумілий процес від заявки до отримання офіційного документа.</p>
+  <div class="process-grid">
+    <div class="process-step"><div class="step-circle">1</div><h4>Заявка</h4><p>Замовник подає заявку, укладається договір та розраховується вартість послуг</p></div>
+    <div class="process-step"><div class="step-circle">2</div><h4>Обстеження</h4><p>Виїзд бригади на об'єкт, інструментальні вимірювання характеристик будівлі</p></div>
+    <div class="process-step"><div class="step-circle">3</div><h4>Розрахунки</h4><p>Визначення класу енергоефективності A–G та формування персоналізованих рекомендацій</p></div>
+    <div class="process-step"><div class="step-circle">4</div><h4>Сертифікат</h4><p>Оформлення та реєстрація енергетичного сертифіката в ЄДЕССБ</p></div>
+  </div>
+</section>
+
+<div class="about-strip" id="about">
+  <div>
+    <h2>Сертифікація —<br><span>ваш обов'язок</span><br>за законом</h2>
+    <p>Відповідно до Закону України «Про енергетичну ефективність будівель» № 2118-VIII, енергетична сертифікація є обов'язковою для широкого кола об'єктів. Наші атестовані фахівці допоможуть виконати всі вимоги законодавства швидко та якісно.</p>
+  </div>
+  <div class="law-card">
+    <div class="law-card-tag">Обов'язкова сертифікація для</div>
+    <ul>
+      <li>Нових будівель та об'єктів реконструкції класу наслідків СС2 і СС3</li>
+      <li>Будівель держвласності понад 250 м² з органами держвлади</li>
+      <li>Будівель комунальної власності понад 250 м²</li>
+      <li>Будівель, де здійснюється термомодернізація з держпідтримкою</li>
+    </ul>
+  </div>
+</div>
+
+<section class="contacts" id="contacts">
+  <div class="contacts-info">
+    <h2>Зв'яжіться з нами</h2>
+    <p>Готові відповісти на всі запитання та розрахувати вартість сертифікації для вашого об'єкта.</p>
+    <div class="contact-row">
+      <div class="contact-ico"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+      <div class="contact-detail"><strong>Адреса</strong><span>м. Харків, вул. Енергетична, 1</span></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-ico"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+      <div class="contact-detail"><strong>Електронна пошта</strong><span>info@experttech.ua</span></div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-ico"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.948V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+      <div class="contact-detail"><strong>Телефон</strong><span>+380 57 000 00 00</span></div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <p class="form-title">Залишити запит</p>
+    <div class="form-row"><input type="text" placeholder="Ваше ім'я та прізвище"></div>
+    <div class="form-row"><input type="tel" placeholder="Номер телефону"></div>
+    <div class="form-row"><input type="email" placeholder="Електронна пошта"></div>
+    <div class="form-row">
+      <select>
+        <option value="" disabled selected>Тип будівлі</option>
+        <option>Житловий будинок</option>
+        <option>Адміністративна будівля</option>
+        <option>Медичний заклад</option>
+        <option>Навчальний заклад</option>
+        <option>Комерційна будівля</option>
+        <option>Проектна будівля</option>
+      </select>
+    </div>
+    <div class="form-row"><textarea rows="3" placeholder="Площа об'єкта та додаткова інформація"></textarea></div>
+    <button class="btn-submit">
+      Надіслати запит
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+    </button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo-wrap">
+    <div class="footer-logo-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+    <span class="footer-name">ЕкспертТех</span>
+  </div>
+  <p>© 2024 ЕкспертТех. Енергетична сертифікація будівель в Україні.</p>
+</footer>
+
+</body>
+</html>
